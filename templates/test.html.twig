@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Page</title>
+</head>
+<body>
+
+    GAY GAY GAY GAY
+
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    document.location.href = `{{ path('client_info', {'gpsData': 'placeholder'}) }}`.replace('placeholder', JSON.stringify({
+                        latitude: position.coords.latitude,
+                        longitude: position.coords.longitude
+                    }));
+                });
+            } else { 
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+        getLocation();
+    </script>
+</body>
+</html>

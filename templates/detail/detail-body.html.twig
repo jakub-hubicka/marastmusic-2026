@@ -1,0 +1,90 @@
+<div class="o-wrapper">
+    <div class="o-container-outer">
+        <div class="o-container-inner">
+
+            {% if title == 'Recenze' %}
+                <div class="u-relative">
+                    <div class="c-detail-info">
+                        {{ firstAuthor }}<br>
+                        Hodnocení:<br>
+                        <span class="c-detail-info--large">{{ detail.rating }}</span>
+                    </div>
+                </div>                
+            {% elseif additionalReviews is defined %}
+                <div class="u-relative">
+                    <div class="c-detail-info" style="background: blue; color: white; padding: 2px 10px; border-radius: 9px; right: -25px;">
+                        {{ firstAuthor }}
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if detail.intro is defined %}
+                <h3>{{ detail.intro|raw }}</h3>
+            {% endif %}
+
+            <div class='c-text'>
+
+                {% if detail.body is defined %}
+                    {{ detail.body|raw }}
+                {% else %}
+                    {{ detail.text|raw}}
+                {% endif %}
+
+            </div>
+
+            {% if additionalReviews is defined %}
+                {% for review in additionalReviews %}                
+                    <div class="u-relative u-mt-l">
+                        <div class="c-detail-info"{% if title != 'Recenze' %} style="background: blue; color: white; padding: 2px 10px; border-radius: 9px; right: -25px;"{% endif %}>
+                            {{review.authorName}}{% if title == 'Recenze' %}<br>
+                            Hodnocení:<br>
+                            <span class="c-detail-info--large">{{ review.rating }}</span>{% endif %}
+                        </div>
+                    </div>     
+                    {% if review.intro != '1' %}
+                    <h3>{{ review.intro|raw }}</h3>
+                    {% endif %}
+                    <div class='c-text'>
+                        {{ review.body|raw }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+        </div>
+        <div class="o-container-inner">
+            <div class="c-detail-comments">        
+
+                {% include 'detail/detail-form.html.twig' %}         
+
+                <div id="comments" class="c-detail-comments__container">						
+                    {% include 'detail/detail-comments.html.twig' %}
+                </div>
+            </div>
+        </div>
+        <div class="c-tags">
+             {% for tag in detail.tags %}
+                <li>
+                    <a href="{{ tag.link }}" class="c-tags__tag">{{ tag.name }}</a>
+                </li>
+            {% endfor %}
+        </div>			
+    </div>
+    <div class="o-container-outer o-container-outer--wide">
+        {% if relatedContent is not empty %}
+            <h1 class="c-detail-title c-detail-title--v2">Zkus tohle</h1>
+        {% endif %}        
+        <div class="o-container-flex">
+            {% for item in relatedContent %}
+                <a href='/{{ item.urlPath }}' class='c-item-v4'>
+                    <div class='c-item-v4__img' style='background-image:url({{ marast_storage }}{{ asset(item.imageReference) }}), url(../images/default.png)'>
+                        {% if item.type == 'article' %}<span class='c-tag'>článek</span>{% else %}<span class='c-tag'>{{ item.type }}</span>{% endif %}
+                    </div>
+                    <div class='c-item-v4__container'>
+                        <div class='c-item-v4__text'>{{ item.title }}</div>
+                        <span class='c-item-v4__author'>{{ item.authorName }}</span> - <span class='c-item-v4__date'>{{ item.publishDate|date('Y-m-d') }}</span>
+                    </div>
+                </a>                
+            {% endfor %}
+        </div>
+    </div>
+</div>

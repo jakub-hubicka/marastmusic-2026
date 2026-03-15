@@ -1,0 +1,9 @@
+<div id="detail-header" class="c-header-large" style="background-image: url({{ marast_storage }}{{ asset(detail.img_main) }}), url({{ asset('images/default.png') }})">
+    <div class="c-header-large__container" >       
+        <h1 class='c-header-large__title u-mb'>{{ detail.title }}</h1>
+        <span class="c-tag c-tag-link">{{ detail.type == 'article' ? 'Článek' : detail.type }}</span> {% if optionalTag is defined and optionalTag is not empty %}<span class='c-tag c-tag-link--v2'>{{ optionalTag }}</span>{% endif %} <span id="slideToCommentSection" class="c-item-footer__comments-count c-item-footer__comments-count--dark u-invert u-c-pointer"></span>
+        <div class="c-header-large__footer">
+            {% if detail.author_name is defined %}{{ detail.author_name|raw }} - {% endif %}<span class='c-header-large__date'>{% if detail.title == 'Akce' %}{{ date|date('d.m.Y') }}{% elseif detail.publish_date is defined %}{{ detail.publish_date|date('d.m.Y') }}{% endif %}</span>
+        </div>
+    </div>
+</div>

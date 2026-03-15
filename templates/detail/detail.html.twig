@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block open_graph_image %}
+	<meta property="og:image" content="{{ asset(detail.img_main) }}">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+{% endblock %}
+{% block open_graph_title %}
+	 <meta property="og:title" content="{{ detail.title }}">
+{% endblock %}
+
+{% block robots %}
+    {% if detail.public != 1 or (detail.publish_date is defined and detail.publish_date > "now"|date('Y-m-d H:i:s')) %}
+        <meta name="robots" content="noindex, nofollow">
+    {% endif %}
+{% endblock %}
+
+{% block body %}
+{% if type is defined %}
+	<script>var lastVisited="{{ type }}";localStorage.setItem("lastVisited",lastVisited);</script>
+{% endif %}
+{% include 'detail/detail-header.html.twig' %}
+{% include 'detail/detail-body.html.twig' %}
+{% endblock %}

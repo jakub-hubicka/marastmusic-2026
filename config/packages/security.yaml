@@ -1,0 +1,42 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+        Symfony\Component\Security\Core\User\InMemoryUser: 'plaintext'
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+        maintenance_user_provider:
+            memory:
+                users:
+                    maintenance:
+                        password: '%env(resolve:MAINTENANCE_PASSWORD)%'
+                        roles: [ 'ROLE_MAINTENANCE' ]
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        maintenance:
+            pattern: ^/(clear-cache|reset-views|delete-comment)
+            provider: maintenance_user_provider
+            stateless: true
+            http_basic:
+                realm: 'Maintenance Area'
+        main:
+            lazy: true
+            provider: app_user_provider
+
+    access_control:
+        - { path: ^/clear-cache, roles: ROLE_MAINTENANCE }
+        - { path: ^/reset-views, roles: ROLE_MAINTENANCE }
+        - { path: ^/delete-comment, roles: ROLE_MAINTENANCE }
+
+when@test:
+    security:
+        password_hashers:
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4 # Lowest possible value for bcrypt
+                time_cost: 3 # Lowest possible value for argon
+                memory_cost: 10 # Lowest possible value for argon

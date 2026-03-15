@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+    <head>    
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-G95DGGQJEP"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-G95DGGQJEP');
+        </script>
+    
+        <meta charset="UTF-8">        
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block open_graph_image %}
+    <meta property="og:image" content="{{ asset('images/default.png') }}">
+    {% endblock %}
+        {% block open_graph_title %}{% endblock %}
+        {# {% block robots %}{% endblock %} #}
+
+        <title>{% block title %}Marast{% endblock %}</title>        
+
+        <link rel="icon" type="image/x-icon" href="{{ asset('images/favicon.png') }}">
+        {% block additional_css %}{% endblock %}        
+        <link rel="stylesheet" type="text/css" href="{{ asset('css/main.css') }}?v=2">
+        <link rel="stylesheet" type="text/css"  href="{{ asset('css/fontawesom.css') }}">
+        <link rel="stylesheet" type="text/css"  href="{{ asset('css/xxx.css') }}">
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://kit.fontawesome.com/9dc28f7665.js" crossorigin="anonymous"></script>
+        <script type="text/javascript" src="https://platform-api.sharethis.com/js/sharethis.js#property=65d168f8c4ab2000198d4be0&product=sticky-share-buttons&source=platform" async="async"></script>
+    </head>
+    <body id="{% block pagename %}{% endblock %}" class="{{ darkmode|default('') }}">
+        {% include 'search.html.twig' %}
+        {% include 'topbar.html.twig' %}
+        {% include 'header.html.twig' %}
+        {% include 'mobile-header.html.twig' %}
+        {% include 'mobile-menu.html.twig' %}
+
+        {% block body %}{% endblock %}
+
+        {% include 'footer.html.twig' %}
+
+        <div class="c-text-fixed">
+            <img src="{{ asset('images/text-fixed.png') }}">
+        </div>
+
+        <div class="sharethis-sticky-share-buttons"></div>
+        <div class="c-arrow-scrolltop"></div>
+
+        {% block additional_scripts %}{% endblock %}
+        <script src="{{ asset('js/main.js') }}"></script>   
+    </body>
+</html>

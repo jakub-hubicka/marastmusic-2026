@@ -1,0 +1,12 @@
+{% for comment in comments %}
+    <div class='c-item-v2 c-item-v2--wide'><a style="position:relative;top:-60px;" name='{{ comment.id }}' id='{{ comment.id }}'></a>	
+        <div class='c-item-v2__header'>
+            <span class='c-item-v2__author u-black'>{{ comment.name }}</span> - <span class='c-item-v2__date'>{{ comment.created }}</span>
+            {% if cookieIsValid %}<i id='{{ comment.id }}' class="fa fa-trash dlt-btn" aria-hidden="true"></i>{% endif %}
+        </div>
+        <div class='c-item-v2__text'>{{ comment.text|raw }}</div>
+    </div>
+{% endfor %}
+<script>
+$("#comments .c-item-v2__text").click(function(){var t=$(this).clone().children(".c-item-v2__quote").remove().end().text(),e=$(this).parent().find(".c-item-v2__author").text();trimmedTextShort=(trimmedText=t.substring(0,70)).substring(0,25),copyText='<div class="c-item-v2__quote">Odpověď '+e+": "+trimmedText+"...</div>",$("#comments_form_text").data("copyText",copyText),$("#comments_form_text").attr("placeholder","Odpov\xedd\xe1te: "+e+" ("+trimmedTextShort+"...)")}),$(".dlt-btn").click(function(t){if(t.preventDefault(),confirm("Opravdu smazat ??? Cenzura je špatn\xe1")){var e=$(this).attr("id");$(this).parent().parent().remove(),$.ajax({url:"/delete-comment",type:"POST",data:{id:e},success:function(t){t.success?console.log("deleted"):alert(t.error)},error:function(){alert("Error deleting comment.")}})}});
+</script>

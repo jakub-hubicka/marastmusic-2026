@@ -1,0 +1,78 @@
+<footer class="u-bg-dark">
+	<div class="o-container-outer o-container-outer--wide">
+		<div class="o-container-flex">
+			<div class="c-footer-info">
+				<div class="c-footer-info__logo">
+					<img src="{{ asset('images/footer-logo.png') }}">
+				</div>
+				<div class="c-social-media">
+					<a href="https://www.facebook.com/marastmusic" class="c-social-media__link">
+						<i class="fab fa-facebook"></i>
+					</a>
+					<a href="https://www.instagram.com/marastmusic" class="c-social-media__link">
+						<i class="fab fa-instagram"></i>
+					</a>
+					<a href="https://www.twitter.com/marastmusiccom" class="c-social-media__link">
+						<i class="fab fa-twitter"></i>
+					</a>
+					<a href="https://open.spotify.com/user/8npnj62upz0scuwibtuohsdrw" class="c-social-media__link">
+						<i class="fab fa-spotify"></i>
+					</a>
+				</div>
+				<div class="c-footer-info__text">
+					1999-2011 Marastjakcyp<br>
+					2011-2024 MarastMusic<br>
+					ISSN 2336-2758<br>
+					<span class="u-one-line">Kontakt: bizzaro@marastmusic.com</span>
+				</div>
+			</div>
+			<div class="c-footer-menu u-mob-mb">
+				<div class="c-footer-menu__title">Menu</div>
+				<ul>
+					<li class="c-footer-menu__link"><a href="{{ path('app_news_overview')}}">novinky</a></li>
+					<li class="c-footer-menu__link"><a href="{{ path('app_articles_overview')}}">članky</a></li>
+					<li class="c-footer-menu__link"><a href="{{ path('app_events_overview')}}">akce</a></li>
+					<li class="c-footer-menu__link"><a href="{{ path('app_gallery_overview')}}">galerie</a></li>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/marastmusic">facebook</a></li>
+					<li class="c-footer-menu__link"><a href="https://www.instagram.com/marastmusic/">instagram</a></li>
+				</ul>
+			</div>
+			<div class="c-footer-menu">
+				<div class="c-footer-menu__title">Statistika</div>
+				<ul>
+					<li class="c-footer-menu__link c-footer-menu__link--v2">novinky: {{ counts['news'] }}</li>
+					<li class="c-footer-menu__link c-footer-menu__link--v2">recenze: {{ counts['reviews'] }}</li>
+					<li class="c-footer-menu__link c-footer-menu__link--v2">reporty: {{ counts['reports'] }}</li>
+					<li class="c-footer-menu__link c-footer-menu__link--v2">články: {{ counts['articles'] }}</li>
+					<li class="c-footer-menu__link c-footer-menu__link--v2">galerie: {{ counts['gallery'] }}</li>
+					<li class="c-footer-menu__link c-footer-menu__link--v2">rozhovory: {{ counts['interviews'] }}</li>
+				</ul>
+			</div>
+			<div class="c-footer-menu">
+				<div class="c-footer-menu__title">Promujeme</div>
+				<ul>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/liquidspace9">liquid space 9</a></li>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/moderndaybabylon">modern day babylon</a></li>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/grapefruitastronauts">grapefruit astronauts</a></li>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/heavingearth">heaving earth</a></li>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/ALTARS.ABLAZE">Altars Ablaze</a></li>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/mallephyr">Mallephyr</a></li>
+				</ul>
+			</div>
+			<div class="c-footer-menu">
+				<div class="c-footer-menu__title"></div>
+				<ul>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/supremeconception">Supreme Conception</a></li>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/godlesstruthofficial">godless truth</a></li>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/forgottensilenceofficial">Forgotten Silence</a></li>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/MorthymerCZ">Morthymer</a></li>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/mindwork">Mindwork</a></li>
+					<li class="c-footer-menu__link"><a href="https://www.facebook.com/snet6666">Sněť</a></li>
+				</ul>
+			</div>			
+		</div>
+	</div>		
+</footer>
+<div class="c-copyright">
+	© 1999-2024 <span class="u-white">Marastmusic.com </span> Web development - <span class="u-white"><a class="c-copyright__link" href="https://www.facebook.com/hubicka.jakub">Jakub Hubička</a></span> | Design/UX - <span class="u-white"><a class="c-copyright__link" href="https://www.facebook.com/pavel.b.pavlik">bizzaro</a>, <a class="c-copyright__link" href="https://www.facebook.com/profile.php?id=100009207835410">LooMis</a></span>
+</div>

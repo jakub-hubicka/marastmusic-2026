@@ -1,0 +1,15 @@
+<div class="c-banner">
+{% if show_div1 %}
+   <div class="c-banner__item">
+        <a href="https://www.metalshop.cz/" target="_blank"><img style="width:100%" src="{{ asset('images/banner-metalshop.png') }}"></a>
+    </div>
+{% elseif show_div2 %}
+    <div class="c-banner__item">
+        <a href="https://www.madmusick.cz/online_store/Podle-vybranych-kapel/TRNY-ZILETKY-Je-nutne-zabit-beranka/" target="_blank"><img style="width:100%" src="{{ asset('images/banner-trny.gif') }}"></a>
+    </div>
+{% elseif show_div3 %}
+    <div class="c-banner__item">
+        <a href="https://www.marastmusic.com/clanky/album-rijna-2025" target="_blank"><img style="width:100%" src="{{ asset('images/banner-album-10-25.gif') }}"></a>
+    </div>
+{% endif %}
+</div>

@@ -1,0 +1,88 @@
+.c-arrow {	
+	width: 42px;
+	height: 40px;
+	background: $color-gray;
+	font-size: 0;	
+	font-family: "fontawesome";
+	cursor: pointer;
+	text-align: center;
+    padding-top: 10px;
+    opacity: 0;
+    transition: 300ms;
+    opacity: 0;
+    bottom: -36px;
+    position: absolute;
+    text-decoration: none;
+    color: #000;
+
+    &--colored {
+    	background: $color-main;
+    	color: #fff;
+    }
+
+	&:before {
+		content: "\f061";
+		font-size: 1.6rem;
+	}
+
+	&:hover {
+		background: $color-main;
+	}
+
+	&:hover:before {
+		color: #fff;
+	}
+}
+
+.c-arrow-scrolltop {
+	width: 42px;
+	height: 42px;
+	background: #00f;
+	font-size: 0;
+	font-family: fontawesome;
+	cursor: pointer;
+	text-align: center;
+	padding-top: 13px;
+	bottom: 36px;
+	left: 36px;
+	transform: rotate(-90deg);
+	position: fixed;
+	color: #fff;
+	border-radius: 4px;
+	opacity: 0;
+	transition: 1s;
+	visibility: hidden;
+	z-index: 9999;
+
+	@include media('mobile') {
+		left: 15px;
+    	bottom: 46px;
+	}
+
+	&--visible {
+		opacity: 1;
+		visibility: visible;	
+	}
+
+	&:before {
+		content: "\f061";
+ 		font-size: 1.6rem;
+		position: relative;
+		transition: 600ms;
+		right: 0;
+	}
+
+	&:hover:before {
+		right: -5px;
+	}
+}
+
+
+.darkmode .c-arrow {
+	background-color: $color-darkmode;
+}
+
+.darkmode .c-arrow--colored {
+	background-color: $color-darkmode;
+	color: #fff;
+}

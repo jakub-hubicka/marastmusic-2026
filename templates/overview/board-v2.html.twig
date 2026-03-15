@@ -1,0 +1,24 @@
+
+<div class="o-container-flex o-container-flex--wrap">
+    {% for boardItem in boardData %}
+        <div class='u-mb'>
+            <a href='{{ boardItem.url_path }}' class='c-box-v2 u-center' style='background-image:url({{ marast_storage }}{{ asset(boardItem.image) }}), url(images/default.png)'>
+                <div class='c-box-v2__content'>
+                    <div><span class='c-tag'>Akce</span> {% if boardItem.event_type is defined and boardItem.event_type is not empty %}<span class='c-tag'>{{ boardItem.event_type }}</span>{% endif %}<span class='c-box-v2__comments-count'>{{ boardItem.comments_count }}</span></div>
+                    {% if boardItem.multiday_string is not null %}
+                        <div class='c-box-v2__date c-box-v2__date--multi'>
+                            {{ boardItem.multiday_string }}
+                        </div>
+                    {% else %}
+                        <div class='c-box-v2__date'>
+                            {{ boardItem.date|date('j.n.Y') }}
+                        </div>
+                    {% endif %}                    
+                    <h3 class='c-box-v2__title'>{{ boardItem.title }}</h3>
+                    <div class='c-box-v2__footer'>{{ boardItem.venue }}</div>
+                    <span class='c-arrow c-arrow--colored'></span>
+                </div>
+            </a>
+        </div>
+    {% endfor %}
+</div>

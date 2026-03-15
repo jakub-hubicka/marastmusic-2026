@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+    <div id="{{ type }}" class="o-wrapper o-wrapper--overview xxxxx">
+		<div class="o-container-outer o-container-outer--wide u-mb-m">
+			<div class="o-container-flex u-db-ml">
+				<div class="c-detail-title">
+					{{ title }}
+				</div>
+				{% if overview_type is defined and overview_type == 'articles-overview' %}
+
+					{% block additional_css %}
+						{% if overview_type is defined and overview_type == 'articles-overview' %}
+							<link rel="stylesheet" type="text/css"  href="{{ asset('css/articles-overview.css') }}">
+						{% endif %}
+					{% endblock %}
+
+                    {% include 'overview/overview-menu.html.twig' %}
+                {% endif %}
+				{% if type == 'events-overview' %}
+				<nav class="c-detail-menu">
+					<ul class="c-detail-menu__list">
+						<li class="c-detail-menu__item c-detail-menu__item--active"><a href="https://www.marastmusic.com/pridat-akci" class="c-detail-menu__link">Přidat akci</a></li>
+					</ul>
+				</nav>					
+				{% endif %}
+			</div>
+		</div>
+
+		<div class="o-container-outer o-container-outer--wide">
+			<div id="main"></div>
+			
+			<div class="c-pagination">
+				<button id="btnMore" class="c-pagination__more-button">Načíst další</button>
+			</div>
+		</div>
+
+		{% include 'overview/top-content.html.twig' %}
+	</div>	
+
+    <script>
+		var overviewTemplate = '{{ overview_template }}';
+		{% if tag is defined %}
+			var tag = '{{ tag }}';
+		{% endif %}
+	</script>
+	
+{% endblock %}

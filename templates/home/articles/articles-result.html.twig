@@ -1,0 +1,14 @@
+{% for article in articles %}
+    <a href='{{ article.url_path }}' class='c-box-v1' style='background-image:url({{ marast_storage }}{{ article.image }}), url(images/default.png)'>
+    <div class='c-box-v1__content'>
+        <h3 class='c-box-v1__title'>{{ article.title }}</h3>
+        <div class='c-box-v1__tags'>       
+            <span class='c-tag'>{% if article.type == 'article' %}Článek{% else %}{{ article.type }}{% endif %} </span> {% if article.optional_tag is not empty %}<span class="c-tag">{{ article.optional_tag }}</span>{% endif %}
+        </div>
+        <span class='c-arrow c-arrow--colored'></span>
+    </div>
+        <div class='c-item-footer'>
+            <span class='c-item-footer__author'>{{ article.author_name }}</span> - <span class='c-item-footer__date'>{{ article.publish_date|date('d.m.Y') }}</span> <span class='c-item-footer__comments-count'> {{ article.comments_count }}</span>
+        </div>
+    </a>    
+{% endfor %}
